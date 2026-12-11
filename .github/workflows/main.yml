@@ -10,7 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: zip -r alex.zip alex -x "*.DS_Store"
+      # The vocabulary travels with the style: the words here are real ones
+      # the dictionary does not have.
+      - run: |
+          mkdir -p pkg/alex/styles
+          cp -R alex pkg/alex/styles/alex
+          cp -R config pkg/alex/styles/config
+          cd pkg && zip -r ../alex.zip alex -x "*.DS_Store"
 
       - name: Upload style to release
         uses: svenstaro/upload-release-action@v2
