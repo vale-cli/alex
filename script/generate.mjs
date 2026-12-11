@@ -109,6 +109,9 @@ function word(value, apostrophes) {
     .join(gap)
 }
 
+// The space inside a phrase: a wrapped line, never a paragraph break.
+const GAP = String.raw`(?!\s*\n\s*\n)\s+`
+
 function body(phrase, apostrophes = false) {
   // A phrase with capitals has to appear exactly as written.
   if (phrase !== phrase.toLowerCase()) {
@@ -124,7 +127,7 @@ function body(phrase, apostrophes = false) {
   return phrase
     .split(' ')
     .map((w) => (w === '*' ? WORD : word(w, apostrophes)))
-    .join(String.raw`\s+`)
+    .join(GAP)
 }
 
 // A phrase can only match if each of its words can be a whole word.
@@ -150,7 +153,7 @@ const any = (phrases, apostrophes) =>
 // and a hyphen inside the word next door is not worth what it costs.
 const neighbor = (phrases) =>
   `(?:${longest(phrases)
-    .map((p) => p.split(' ').map(escape).join(String.raw`\s+`).replace(/'/g, "['’]"))
+    .map((p) => p.split(' ').map(escape).join(GAP).replace(/'/g, "['’]"))
     .join('|')})`
 
 function paired(phrases, pattern) {
