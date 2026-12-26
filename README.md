@@ -18,6 +18,10 @@ Packages = alex
 BasedOnStyles = alex
 ```
 
+Browse the rules in the [style explorer](https://vale.sh/explorer/alex), [switch one off or
+change its level](https://docs.vale.sh/topics/styles#switching-rules-on), or add your own
+terms with a [vocabulary](https://docs.vale.sh/keys/vocabularies).
+
 ## Rules
 
 The rules are generated from the word lists that `alex` 11.0.1 ships
