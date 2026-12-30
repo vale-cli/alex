@@ -40,7 +40,8 @@ const versions = {
 // word runs across the symbols below when letters sit on both sides, which
 // is why `crazy_talk` and `crazy.talk` are each one word and match nothing.
 
-const W = String.raw`[\pL\pN]`
+// Classes are written in braces: older versions of Vale can't read `\pL`.
+const W = String.raw`[\p{L}\p{N}]`
 const INNER = String.raw`[-&'’.:=?@_·‐‑‧]`
 const WORD = `(?>${W}+(?:${INNER}+${W}+)*)`
 
@@ -83,8 +84,8 @@ const wrapped = pairs
     String.raw`${close === '-' ? String.raw`(?<=\s)-` : close}(?<=${open}\s*\S+\s*.)`
   )
   .join('|')
-const first = String.raw`(?<=(?:\A|[.!?…]\s+|\n\s*\n)[^\pL\pN]*)${WORD}(?:\s*[–—:;]|\s+-)`
-const last = String.raw`(?<=(?:[–—:;]|(?<!${W})-)\s*)${WORD}[^.!?…\pL\pN]*(?:\z|[.!?…]|\n\s*\n)`
+const first = String.raw`(?<=(?:\A|[.!?…]\s+|\n\s*\n)[^\p{L}\p{N}]*)${WORD}(?:\s*[–—:;]|\s+-)`
+const last = String.raw`(?<=(?:[–—:;]|(?<!${W})-)\s*)${WORD}[^.!?…\p{L}\p{N}]*(?:\z|[.!?…]|\n\s*\n)`
 
 // Two short words around a slash are one word: `s/he`.
 const slashed = String.raw`${W}{1,2}/(?:${W}{1,2})?(?!${W})|(?<=(?<!${W})${W}{1,2}/)${W}{1,2}(?!${W})`

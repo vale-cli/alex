@@ -1,6 +1,7 @@
 #!/bin/sh
 #
-# Two checks. The edge cases in fixtures/edges.md are linted and compared to
+# Three checks. No rule may use the `\pL` shorthand, which older versions of
+# Vale can't read. The edge cases in fixtures/edges.md are linted and compared to
 # a golden file, which needs nothing but Vale. Then, when the scripts'
 # dependencies are installed, the original alex is run over every fixture
 # and has to agree with the style finding for finding.
@@ -33,6 +34,13 @@ elif [ "$got" != "$(cat "$golden")" ]; then
 	status=1
 else
 	echo "ok   edges.md ($(printf '%s' "$got" | grep -c . || true) alerts)"
+fi
+
+if grep -lE '\\[pP][A-Za-z]' "$root"/alex/*.yml; then
+	echo "FAIL write Unicode classes in braces: \\p{L}"
+	status=1
+else
+	echo "ok   Unicode classes"
 fi
 
 if [ -d "$root/script/node_modules" ]; then
